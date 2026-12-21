@@ -2,6 +2,7 @@
   position: relative;
   background: var(--surface);
   border: 1px solid var(--hairline);
+  border-top: 3px solid var(--accent);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
   overflow: hidden;
@@ -10,14 +11,17 @@
 
 .bugWicketEdge {
   border-color: var(--wicket);
+  border-top-color: var(--wicket);
 }
 
 .bugFourEdge {
   border-color: var(--accent);
+  border-top-color: var(--accent);
 }
 
 .bugSixEdge {
   border-color: var(--six);
+  border-top-color: var(--six);
 }
 
 /* Subtle top meta bar */

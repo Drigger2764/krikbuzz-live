@@ -51,13 +51,11 @@ export function MatchList({ onSelectMatch }: MatchListProps) {
         <div>
           <div className="eyebrow" style={{ marginBottom: 4 }}>Today&apos;s Slate</div>
           <h1
+            className="editorial-title"
             style={{
               margin: 0,
-              fontFamily: 'var(--font-display)',
-              fontSize: 'clamp(30px, 4.5vw, 44px)',
-              fontWeight: 700,
-              letterSpacing: '-0.035em',
-              lineHeight: 1.05,
+              fontSize: 'clamp(34px, 4.8vw, 48px)',
+              fontWeight: 600,
             }}
           >
             Matches
@@ -161,16 +159,15 @@ export function MatchList({ onSelectMatch }: MatchListProps) {
                     }}
                   >
                     <div
+                      className="editorial-title"
                       style={{
-                        fontFamily: 'var(--font-display)',
-                        fontSize: 'clamp(22px, 3vw, 28px)',
-                        fontWeight: 700,
-                        letterSpacing: '-0.025em',
-                        lineHeight: 1.15,
+                        fontSize: 'clamp(23px, 3vw, 29px)',
+                        fontWeight: 600,
+                        lineHeight: 1.12,
                       }}
                     >
                       <span>{m.team_a}</span>
-                      <span style={{ color: 'var(--ink-muted)', fontWeight: 400, margin: '0 8px', fontSize: '0.8em' }}>vs</span>
+                      <span style={{ color: 'var(--ink-muted)', fontWeight: 400, fontStyle: 'italic', margin: '0 8px', fontSize: '0.82em' }}>vs</span>
                       <span>{m.team_b}</span>
                     </div>
                   </div>

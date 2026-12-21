@@ -172,8 +172,8 @@ export function MatchCentre({ matchId, onHome, onOpenAuth }: MatchCentreProps) {
             {/* Match header + opt-in wicket push */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
-                <h1 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: 22, fontWeight: 700, letterSpacing: '0.02em', textTransform: 'uppercase' }}>
-                  {stream.match.team_a} vs {stream.match.team_b}
+                <h1 className="editorial-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.8vw, 28px)', fontWeight: 600 }}>
+                  {stream.match.team_a} <span style={{ fontStyle: 'italic', fontWeight: 400, color: 'var(--ink-muted)' }}>v</span> {stream.match.team_b}
                 </h1>
                 <span className="mono" style={{ fontSize: 10.5, color: 'var(--ink-muted)', textTransform: 'uppercase' }}>
                   {stream.match.status}
@@ -281,6 +281,40 @@ export function MatchCentre({ matchId, onHome, onOpenAuth }: MatchCentreProps) {
                         currentOverBalls={stream.snapshot.currentOverBalls}
                         overSummaries={stream.snapshot.active.overSummaries}
                       />
+
+                      {/* Subtle interactive hook from Stitch designs: Over Prediction prompt */}
+                      {stream.match.status === 'live' && (
+                        <motion.button
+                          type="button"
+                          onClick={() => setTab('predict')}
+                          whileHover={{ y: -1 }}
+                          whileTap={{ scale: 0.994 }}
+                          className="card"
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            gap: 12,
+                            padding: '11px 18px',
+                            textAlign: 'left',
+                            borderColor: 'var(--accent-border)',
+                            background: 'var(--accent-soft)',
+                          }}
+                        >
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                            <span className="live-dot" />
+                            <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--ink)' }}>
+                              Call Over {stream.snapshot.currentOverNumber < 20 ? stream.snapshot.currentOverNumber + (stream.snapshot.currentOverBalls.filter((b) => b.legal).length > 0 ? 1 : 0) : 20} runs
+                            </span>
+                            <span className="mono" style={{ fontSize: 11.5, color: 'var(--ink-muted)' }}>
+                              0–5 · 6–10 · 11+ &nbsp;(10 pts exact · 3 pts adjacent)
+                            </span>
+                          </div>
+                          <span style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--accent)', whiteSpace: 'nowrap' }}>
+                            Predict →
+                          </span>
+                        </motion.button>
+                      )}
 
                       <div className="live-grid" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.15fr) minmax(0, 0.95fr)', gap: 14 }}>
                         <style>{`

@@ -1,12 +1,15 @@
-/* Krikbuzz Live — Apple Sports Design Tokens */
+/* Krikbuzz Live — Unified Design Tokens
+   Fuses Option A (Apple Sports Precision), Option B (Broadcast Control Room Dark),
+   and Option C (Editorial Printed Almanac Light). */
 
 :root {
-  /* Native SF Pro feel with Inter fallback */
-  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif;
-  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Helvetica Neue', sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', 'IBM Plex Mono', Menlo, monospace;
+  /* Typographic triad */
+  --font-editorial: 'Newsreader', Georgia, serif;
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
-  /* Spacing rhythm */
+  /* Spacing scale */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -16,19 +19,19 @@
   --space-8: 32px;
   --space-10: 40px;
 
-  /* Continuous Apple-inspired radii */
+  /* Apple-inspired continuous radii with crisp broadcast restraint */
   --radius-none: 0px;
-  --radius-xs: 8px;
-  --radius-sm: 12px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
   --radius-pill: 999px;
 
   /* Layout */
-  --max-width: 1080px;
+  --max-width: 1160px;
   --header-h: 56px;
 
-  /* Motion durations */
+  /* Motion tokens */
   --dur-instant: 140ms;
   --dur-fast: 220ms;
   --dur-base: 360ms;
@@ -37,92 +40,92 @@
   --ease-sharp: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Light theme (Default) — apple.com / Apple Sports crisp off-white */
+/* Light theme (Default) — Editorial Almanac (Option C) × Apple Precision (Option A) */
 [data-theme='light'] {
   color-scheme: light;
-  --bg: #F5F5F7;
-  --surface: #FFFFFF;
-  --surface-2: #F2F2F7;
-  --surface-3: #E8E8ED;
-  --header-bg: rgba(245, 245, 247, 0.78);
-  --ink: #1D1D1F;
-  --ink-secondary: #515154;
-  --ink-muted: #86868B;
-  --hairline: rgba(0, 0, 0, 0.075);
-  --hairline-strong: rgba(0, 0, 0, 0.14);
+  --bg: #F6F2E9;
+  --surface: #FCFBF7;
+  --surface-2: #EDE7DA;
+  --surface-3: #E3DBC9;
+  --header-bg: rgba(246, 242, 233, 0.82);
+  --ink: #1A1917;
+  --ink-secondary: #43403B;
+  --ink-muted: #5C5852;
+  --hairline: #D8D0BE;
+  --hairline-strong: #BFB59F;
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 14px rgba(0, 0, 0, 0.035);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05), 0 16px 40px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.10), 0 28px 60px rgba(0, 0, 0, 0.08);
+  --shadow-sm: 0 1px 2px rgba(26, 25, 23, 0.04), 0 4px 14px rgba(26, 25, 23, 0.03);
+  --shadow-md: 0 4px 12px rgba(26, 25, 23, 0.05), 0 14px 32px rgba(26, 25, 23, 0.055);
+  --shadow-lg: 0 12px 32px rgba(26, 25, 23, 0.12), 0 28px 60px rgba(26, 25, 23, 0.09);
 
-  /* Single live accent — calm Apple system green */
-  --accent: #0A8A53;
-  --accent-ink: #FFFFFF;
-  --accent-soft: rgba(10, 138, 83, 0.10);
-  --accent-border: rgba(10, 138, 83, 0.28);
+  /* Pavilion Green for live & boundaries */
+  --accent: #244736;
+  --accent-ink: #FCFBF7;
+  --accent-soft: rgba(36, 71, 54, 0.10);
+  --accent-border: rgba(36, 71, 54, 0.30);
 
-  /* Single wicket semantic color — crisp Apple red */
-  --wicket: #D92D20;
-  --wicket-ink: #FFFFFF;
-  --wicket-soft: rgba(217, 45, 32, 0.09);
-  --wicket-border: rgba(217, 45, 32, 0.28);
+  /* Cricket Leather Crimson for wickets */
+  --wicket: #9E2A2B;
+  --wicket-ink: #FCFBF7;
+  --wicket-soft: rgba(158, 42, 43, 0.10);
+  --wicket-border: rgba(158, 42, 43, 0.32);
 
-  /* Ball outcome tones */
-  --six: #B45309;
-  --six-ink: #FFFFFF;
-  --six-soft: rgba(217, 119, 6, 0.12);
-  --extra: #64748B;
-  --extra-soft: rgba(100, 116, 139, 0.12);
-  --dot: #E8E8ED;
-  --dot-ink: #515154;
-  --run-chip-bg: #1D1D1F;
-  --run-chip-ink: #FFFFFF;
+  /* Outcome tones */
+  --six: #B85D00;
+  --six-ink: #FCFBF7;
+  --six-soft: rgba(184, 93, 0, 0.12);
+  --extra: #4A5568;
+  --extra-soft: rgba(74, 85, 104, 0.12);
+  --dot: #E3DBC9;
+  --dot-ink: #4E4A44;
+  --run-chip-bg: #1A1917;
+  --run-chip-ink: #FCFBF7;
 
-  --focus-ring: #0A8A53;
-  --scrim: rgba(0, 0, 0, 0.36);
+  --focus-ring: #244736;
+  --scrim: rgba(26, 25, 23, 0.42);
 }
 
-/* Dark theme — Apple Sports OLED / Midnight Studio */
+/* Dark theme — Broadcast Control Room (Option B) × Apple Precision (Option A) */
 [data-theme='dark'] {
   color-scheme: dark;
-  --bg: #000000;
-  --surface: #141416;
-  --surface-2: #1D1D1F;
-  --surface-3: #2C2C2E;
-  --header-bg: rgba(0, 0, 0, 0.72);
-  --ink: #F5F5F7;
-  --ink-secondary: #C7C7CC;
-  --ink-muted: #8E8E93;
-  --hairline: rgba(255, 255, 255, 0.09);
-  --hairline-strong: rgba(255, 255, 255, 0.18);
+  --bg: #090B10;
+  --surface: #11151E;
+  --surface-2: #171C28;
+  --surface-3: #1D2433;
+  --header-bg: rgba(9, 11, 16, 0.78);
+  --ink: #F3F6FC;
+  --ink-secondary: #C6D0E0;
+  --ink-muted: #8D99AE;
+  --hairline: #242C3D;
+  --hairline-strong: #323D54;
 
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.50);
-  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.65);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.38);
+  --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.52);
+  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.70);
 
-  /* Single live accent */
-  --accent: #30D158;
-  --accent-ink: #04190A;
-  --accent-soft: rgba(48, 209, 88, 0.13);
-  --accent-border: rgba(48, 209, 88, 0.34);
+  /* Pitch emerald for live & boundaries */
+  --accent: #10B981;
+  --accent-ink: #041A12;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --accent-border: rgba(16, 185, 129, 0.36);
 
-  /* Single wicket color */
-  --wicket: #FF453A;
-  --wicket-ink: #FFFFFF;
-  --wicket-soft: rgba(255, 69, 58, 0.15);
-  --wicket-border: rgba(255, 69, 58, 0.36);
+  /* Signal crimson for wickets */
+  --wicket: #FF5C72;
+  --wicket-ink: #1C0408;
+  --wicket-soft: rgba(255, 92, 114, 0.15);
+  --wicket-border: rgba(255, 92, 114, 0.38);
 
-  /* Ball outcome tones */
-  --six: #FFD60A;
-  --six-ink: #1C1400;
-  --six-soft: rgba(255, 214, 10, 0.14);
-  --extra: #98989D;
-  --extra-soft: rgba(152, 152, 157, 0.16);
-  --dot: #2C2C2E;
-  --dot-ink: #AEAEB2;
-  --run-chip-bg: #F5F5F7;
-  --run-chip-ink: #1D1D1F;
+  /* Broadcast gold for sixes */
+  --six: #FFB800;
+  --six-ink: #1B1200;
+  --six-soft: rgba(255, 184, 0, 0.14);
+  --extra: #8D99AE;
+  --extra-soft: rgba(141, 153, 174, 0.16);
+  --dot: #1D2433;
+  --dot-ink: #A0AEC0;
+  --run-chip-bg: #F3F6FC;
+  --run-chip-ink: #090B10;
 
-  --focus-ring: #30D158;
-  --scrim: rgba(0, 0, 0, 0.62);
+  --focus-ring: #10B981;
+  --scrim: rgba(4, 6, 10, 0.68);
 }

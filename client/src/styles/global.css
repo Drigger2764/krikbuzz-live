@@ -59,6 +59,12 @@ a {
   font-variant-numeric: tabular-nums;
 }
 
+.editorial-title {
+  font-family: var(--font-editorial);
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+}
+
 .display-num {
   font-family: var(--font-display);
   font-variant-numeric: tabular-nums;
