@@ -144,7 +144,9 @@ export async function createDb(databaseUrl?: string, pgliteDataDir?: string): Pr
 }
 
 export async function runMigrations(db: Db): Promise<void> {
-  const migrationsDir = path.join(__dirname, 'migrations');
+  const candidateLocal = path.join(__dirname, 'migrations');
+  const candidateSrc = path.resolve(process.cwd(), 'server', 'db', 'migrations');
+  const migrationsDir = fs.existsSync(candidateLocal) ? candidateLocal : candidateSrc;
   const files = fs
     .readdirSync(migrationsDir)
     .filter((f) => f.endsWith('.sql'))

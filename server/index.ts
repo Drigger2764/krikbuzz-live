@@ -15,6 +15,7 @@ import { env } from './env.js';
 import { createPubSub } from './hub/pubsub.js';
 import { WsHub } from './hub/wsHub.js';
 import { PredictionService } from './predictions/service.js';
+import { createPushRouter } from './routes/push.js';
 
 async function main() {
   const db = await createDb(env.DATABASE_URL, env.DATABASE_URL ? undefined : '.pglite');
@@ -121,6 +122,7 @@ async function main() {
     chat,
     ask,
     summaries,
+    extraRouters: [{ path: '/api/push', router: createPushRouter(db) }],
   });
 
   const server = http.createServer(app);
