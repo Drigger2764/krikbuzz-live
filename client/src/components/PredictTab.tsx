@@ -132,10 +132,8 @@ export function PredictTab({
         {/* Prediction Card */}
         <section
           aria-label="Over prediction"
+          className="card"
           style={{
-            border: '1px solid var(--hairline)',
-            background: 'var(--surface)',
-            borderRadius: '2px',
             overflow: 'hidden',
           }}
         >
@@ -239,10 +237,10 @@ export function PredictTab({
                       alignItems: 'center',
                       justifyContent: 'center',
                       gap: 4,
-                      padding: '18px 10px',
-                      border: `1.5px solid ${isChosen ? 'var(--accent)' : 'var(--hairline-strong)'}`,
-                      background: isChosen ? 'var(--accent-soft)' : 'var(--bg)',
-                      borderRadius: '2px',
+                      padding: '20px 12px',
+                      border: `1.5px solid ${isChosen ? 'var(--accent)' : 'var(--hairline)'}`,
+                      background: isChosen ? 'var(--accent-soft)' : 'var(--surface-2)',
+                      borderRadius: '14px',
                       cursor: disabled ? 'default' : 'pointer',
                       opacity: disabled && !isChosen ? 0.5 : 1,
                     }}
@@ -310,10 +308,8 @@ export function PredictTab({
         {/* Recent Prediction Results */}
         {myPredictions.length > 0 && (
           <section
+            className="card"
             style={{
-              border: '1px solid var(--hairline)',
-              background: 'var(--surface)',
-              borderRadius: '2px',
               overflow: 'hidden',
             }}
           >

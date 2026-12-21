@@ -19,10 +19,8 @@ function InningsBlock({
 }) {
   return (
     <section
+      className="card"
       style={{
-        border: '1px solid var(--hairline)',
-        background: 'var(--surface)',
-        borderRadius: '2px',
         overflow: 'hidden',
       }}
     >

@@ -18,27 +18,25 @@ export function ThisOverStrip({
 
   return (
     <div
+      className="card"
       style={{
         display: 'flex',
         flexDirection: 'column',
-        border: '1px solid var(--hairline)',
-        borderRadius: '2px',
-        background: 'var(--surface)',
+        overflow: 'hidden',
       }}
     >
-      {/* Active over chips */}
       <div
         style={{
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: 12,
-          padding: '10px 14px',
+          padding: '12px 18px',
           flexWrap: 'wrap',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-          <span className="eyebrow" style={{ minWidth: 70 }}>
+          <span className="eyebrow" style={{ minWidth: 62 }}>
             Over {currentOverNumber}
           </span>
           <AnimatePresence mode="popLayout">
@@ -49,10 +47,9 @@ export function ThisOverStrip({
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: 10 }}
                 transition={{ duration: DURATION.fast, ease: EASE_OUT }}
-                className="mono"
-                style={{ fontSize: 11.5, color: 'var(--ink-muted)' }}
+                style={{ fontSize: 12.5, color: 'var(--ink-muted)' }}
               >
-                New over starting...
+                New over starting…
               </motion.span>
             ) : (
               currentOverBalls.map((ball) => (
@@ -62,54 +59,53 @@ export function ThisOverStrip({
           </AnimatePresence>
         </div>
 
-        <span className="mono" style={{ fontSize: 11, color: 'var(--ink-muted)' }}>
+        <span className="tabular" style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--ink-secondary)' }}>
           {currentOverBalls.reduce((s, b) => s + b.runs_bat + b.extras, 0)} runs
         </span>
       </div>
 
-      {/* Over history rail */}
       {recentOvers.length > 0 && (
         <div
           style={{
             display: 'flex',
             alignItems: 'center',
             gap: 8,
-            padding: '7px 14px',
+            padding: '10px 18px',
             borderTop: '1px solid var(--hairline)',
-            background: 'var(--bg)',
+            background: 'var(--surface-2)',
             overflowX: 'auto',
           }}
         >
-          <span className="eyebrow" style={{ flexShrink: 0, marginRight: 4 }}>
-            History
+          <span className="eyebrow" style={{ flexShrink: 0, marginRight: 2 }}>
+            Recent
           </span>
           <AnimatePresence initial={false}>
             {recentOvers.map((ov) => (
               <motion.div
                 key={`ov-${ov.innings}-${ov.over}`}
                 layout
-                initial={{ opacity: 0, x: -16 }}
-                animate={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, x: -12, scale: 0.94 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
                 transition={{ duration: DURATION.base, ease: EASE_OUT }}
+                className="tabular"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: 6,
-                  padding: '3px 8px',
-                  border: '1px solid var(--hairline)',
+                  padding: '4px 10px',
                   background: 'var(--surface)',
-                  borderRadius: '2px',
+                  border: '1px solid var(--hairline)',
+                  borderRadius: '999px',
                   flexShrink: 0,
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: 11,
+                  fontSize: 12,
                 }}
               >
                 <span style={{ color: 'var(--ink-muted)' }}>Ov {ov.over}</span>
-                <span style={{ fontWeight: 600, color: ov.runs >= 11 ? 'var(--six)' : 'var(--ink)' }}>
+                <span style={{ fontWeight: 700, color: ov.runs >= 11 ? 'var(--six)' : 'var(--ink)' }}>
                   {ov.runs}
                 </span>
                 {ov.wickets > 0 && (
-                  <span style={{ color: 'var(--wicket)', fontWeight: 600 }}>
+                  <span style={{ color: 'var(--wicket)', fontWeight: 700 }}>
                     {ov.wickets}W
                   </span>
                 )}

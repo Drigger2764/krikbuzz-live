@@ -60,20 +60,21 @@ export function AuthSheet({ open, onClose }: AuthSheetProps) {
             exit={{ opacity: 0 }}
             transition={{ duration: DURATION.fast }}
             onClick={onClose}
-            style={{ position: 'absolute', inset: 0, background: 'var(--scrim)' }}
+            style={{ position: 'absolute', inset: 0, background: 'var(--scrim)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}
           />
           <motion.div
-            initial={{ opacity: 0, y: 12, scale: 0.98 }}
+            initial={{ opacity: 0, y: 20, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.98 }}
-            transition={{ duration: DURATION.fast, ease: EASE_OUT }}
+            exit={{ opacity: 0, y: 12, scale: 0.97 }}
+            transition={{ duration: DURATION.base, ease: EASE_OUT }}
             style={{
               position: 'relative',
-              width: 'min(400px, 100%)',
+              width: 'min(420px, 100%)',
               background: 'var(--surface)',
-              border: '1px solid var(--hairline-strong)',
-              borderRadius: '3px',
-              padding: 20,
+              border: '1px solid var(--hairline)',
+              borderRadius: '22px',
+              boxShadow: 'var(--shadow-lg)',
+              padding: 26,
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>

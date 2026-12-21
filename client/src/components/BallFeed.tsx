@@ -48,19 +48,18 @@ export function BallFeed({ balls, onSelectPlayerName }: BallFeedProps) {
   }
 
   return (
-    <div style={{ position: 'relative', border: '1px solid var(--hairline)', background: 'var(--surface)', borderRadius: '2px' }}>
+    <div className="card" style={{ position: 'relative', overflow: 'hidden' }}>
       <div
         style={{
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          padding: '9px 14px',
+          padding: '12px 18px',
           borderBottom: '1px solid var(--hairline)',
-          background: 'var(--surface-2)',
         }}
       >
-        <span className="eyebrow">Commentary Feed</span>
-        <span className="mono" style={{ fontSize: 10.5, color: 'var(--ink-muted)' }}>
+        <span className="eyebrow">Commentary</span>
+        <span className="tabular" style={{ fontSize: 11.5, fontWeight: 500, color: 'var(--ink-muted)' }}>
           {balls.length} {balls.length === 1 ? 'delivery' : 'deliveries'}
         </span>
       </div>

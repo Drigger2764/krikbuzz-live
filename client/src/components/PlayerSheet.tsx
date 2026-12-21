@@ -34,7 +34,7 @@ export function PlayerSheet({ player, onClose }: PlayerSheetProps) {
             exit={{ opacity: 0 }}
             transition={{ duration: DURATION.fast }}
             onClick={onClose}
-            style={{ position: 'absolute', inset: 0, background: 'var(--scrim)' }}
+            style={{ position: 'absolute', inset: 0, background: 'var(--scrim)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}
           />
           <motion.div
             initial={{ x: '100%' }}
@@ -43,11 +43,12 @@ export function PlayerSheet({ player, onClose }: PlayerSheetProps) {
             transition={{ duration: DURATION.base, ease: EASE_OUT }}
             style={{
               position: 'relative',
-              width: 'min(360px, 100vw)',
+              width: 'min(380px, 100vw)',
               height: '100%',
               background: 'var(--surface)',
-              borderLeft: '1px solid var(--hairline-strong)',
-              padding: 20,
+              borderLeft: '1px solid var(--hairline)',
+              boxShadow: 'var(--shadow-lg)',
+              padding: 26,
               overflowY: 'auto',
             }}
           >

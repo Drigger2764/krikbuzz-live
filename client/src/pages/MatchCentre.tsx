@@ -208,65 +208,71 @@ export function MatchCentre({ matchId, onHome, onOpenAuth }: MatchCentreProps) {
               onSelectPlayer={setSelectedPlayer}
             />
 
-            {/* Sliding Underline Navigation Tabs */}
-            <nav
-              role="tablist"
-              aria-label="Match centre sections"
-              style={{
-                display: 'flex',
-                borderBottom: '1px solid var(--hairline)',
-                overflowX: 'auto',
-                gap: 4,
-              }}
-            >
-              {TABS.map((t) => {
-                const active = tab === t.key;
-                return (
-                  <button
-                    key={t.key}
-                    role="tab"
-                    type="button"
-                    aria-selected={active}
-                    onClick={() => setTab(t.key)}
-                    style={{
-                      position: 'relative',
-                      padding: '10px 16px',
-                      fontSize: 13,
-                      fontWeight: active ? 700 : 500,
-                      color: active ? 'var(--ink)' : 'var(--ink-muted)',
-                      whiteSpace: 'nowrap',
-                      transition: 'color var(--dur-instant) var(--ease-sharp)',
-                    }}
-                  >
-                    {t.label}
-                    {active && (
-                      <motion.span
-                        layoutId="match-tab-underline"
-                        transition={SPRING_CRISP}
-                        style={{
-                          position: 'absolute',
-                          left: 0,
-                          right: 0,
-                          bottom: -1,
-                          height: 2,
-                          background: 'var(--accent)',
-                        }}
-                      />
-                    )}
-                  </button>
-                );
-              })}
-            </nav>
+            {/* Apple-style Segmented Control Tabs */}
+            <div style={{ display: 'flex', justifyContent: 'center', overflowX: 'auto', padding: '4px 0' }}>
+              <nav
+                role="tablist"
+                aria-label="Match centre sections"
+                style={{
+                  display: 'inline-flex',
+                  padding: 4,
+                  borderRadius: '999px',
+                  background: 'var(--surface-2)',
+                  border: '1px solid var(--hairline)',
+                  gap: 2,
+                }}
+              >
+                {TABS.map((t) => {
+                  const active = tab === t.key;
+                  return (
+                    <button
+                      key={t.key}
+                      role="tab"
+                      type="button"
+                      aria-selected={active}
+                      onClick={() => setTab(t.key)}
+                      style={{
+                        position: 'relative',
+                        padding: '8px 18px',
+                        fontSize: 13,
+                        fontWeight: active ? 600 : 500,
+                        color: active ? 'var(--ink)' : 'var(--ink-muted)',
+                        whiteSpace: 'nowrap',
+                        borderRadius: '999px',
+                        zIndex: 1,
+                        transition: 'color var(--dur-instant) var(--ease-out)',
+                      }}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="apple-segment-pill"
+                          transition={SPRING_CRISP}
+                          style={{
+                            position: 'absolute',
+                            inset: 0,
+                            borderRadius: '999px',
+                            background: 'var(--surface)',
+                            boxShadow: 'var(--shadow-sm)',
+                            zIndex: -1,
+                          }}
+                        />
+                      )}
+                      {t.label}
+                    </button>
+                  );
+                })}
+              </nav>
+            </div>
 
             {/* Swipeable Tab Panels */}
             <div onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
               <AnimatePresence mode="wait">
                 <motion.div
                   key={tab}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: DURATION.instant, ease: EASE_OUT }}
+                  initial={{ opacity: 0, y: 10, scale: 0.992 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -6, scale: 0.995 }}
+                  transition={{ duration: DURATION.fast, ease: EASE_OUT }}
                 >
                   {tab === 'live' && (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>

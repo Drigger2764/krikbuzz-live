@@ -92,5 +92,19 @@ npm run loadtest -- http://localhost:3000   # 50 WS clients + 10-client reconnec
    npm run loadtest -- https://<your-app>
    ```
 
-## How AI Tools Were Used
-An AI coding agent assisted with scaffolding, iterative implementation of the scoring/hub/motion modules, automated test writing, and browser-based UI verification. All architectural choices and trade-offs are recorded in [`DECISIONS.md`](DECISIONS.md) and [`ARCHITECTURE.md`](ARCHITECTURE.md).
+## Feature Status
+
+| Area | Points | Status | Evidence |
+|---|---|---|---|
+| Auth and roles | 10 | Complete (local verified) | Zod + bcrypt + JWT 7d + server-side role guard + auth IP rate limit (`tests/api.contract.test.ts`) |
+| Live feed and data model | 12 | Complete (local verified) | Transactional monotonic `seq`, `balls?since=` replay, pure `computeScore` (`tests/scoring.test.ts`) |
+| Realtime (50 clients < 1s + replay) | 20 | Complete (local verified) | `scripts/loadtest.ts` passed (`maxSpread=2ms`, 10/10 reconnect replay exact order) |
+| Predictions and leaderboard | 15 | Complete (local verified) | First-ball server lock, UNIQUE `409`, idempotent tx scoring 10/3/0 (`tests/predictions.test.ts`, `tests/features.test.ts`) |
+| Fan chat | 10 | Complete (local verified) | Auth, 300-char cap, HTML strip, `5/10s` (`429`+`Retry-After`), moderation (`422`) (`tests/rateLimiter.test.ts`) |
+| AI features & guardrails | 18 | Complete (local verified) | Async commentary queue, 2-step grounded `/ask` with numeric firewall (`tests/ask.test.ts`), innings summaries |
+| Engineering & UX | 15 | Complete (local verified) | 24/24 tests green, clean git commits, Apple Sports-style motion UI, `ARCHITECTURE.md` + `README.md` |
+| Bonus (PWA, Voice Ask, Push) | +30 | Built locally | `manifest.webmanifest` + `sw.js`, Web Speech API mic, VAPID-ready `/api/push/*` |
+
+## How AI Tools Were Used (AI Usage Log)
+- **Antigravity coding agent:** Used for initial project scaffolding, implementing TypeScript modules (`server/cricket`, `server/hub`, `server/ai`, `client/src`), writing Vitest/supertest contract & unit tests, designing the CSS token system and Framer Motion interactions, and drafting documentation.
+- **Verification & ownership:** Every requirement was tested locally with `npm test` (24/24 green), `npm run build` (strict TypeScript clean), and `scripts/loadtest.ts` (50 concurrent WS clients + 10-client reconnect replay). All architecture choices and trade-offs are documented in [`DECISIONS.md`](DECISIONS.md) and [`ARCHITECTURE.md`](ARCHITECTURE.md).

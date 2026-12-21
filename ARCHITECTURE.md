@@ -25,6 +25,20 @@ flowchart LR
     ASK --> LLM
 ```
 
+## Data Model
+
+Exact Postgres schema (`server/db/migrations/001_init.sql`), run automatically on boot:
+
+| Table | Columns & Keys | Notes |
+|---|---|---|
+| `users` | `id PK`, `email UNIQUE`, `name`, `password_hash`, `role ('fan' \| 'admin')`, `created_at` | Signup always sets `role = 'fan'`. Admin seeded from env. |
+| `matches` | `id TEXT PK`, `team_a`, `team_b`, `status ('live' \| 'upcoming' \| 'completed')`, `current_game` | Seeded with `demo` + 1 upcoming + 1 completed match. |
+| `balls` | `PK(match_id, seq)`, `game`, `innings`, `over`, `ball_in_over`, `legal`, `batter`, `bowler`, `runs_bat`, `extras`, `extra_type`, `wicket`, `wicket_type`, `dismissed`, `commentary`, `created_at` | `seq BIGINT` strictly increases per match and never resets across games. |
+| `predictions` | `id PK`, `match_id`, `user_id`, `game`, `innings`, `over`, `bucket ('0-5' \| '6-10' \| '11+')`, `points`, `scored`, `UNIQUE(match_id, user_id, game, innings, over)` | Prevents double predictions at DB level (`409` on conflict). |
+| `chat_messages` | `id PK`, `match_id`, `user_id`, `user_name`, `text`, `created_at` | Persisted only after sanitization, rate limit, and moderation pass. |
+| `innings_summaries` | `PK(match_id, game, innings)`, `text`, `created_at` | Stores 3-highlight innings summaries. |
+| `push_subscriptions` | `id PK`, `endpoint UNIQUE`, `p256dh`, `auth`, `match_id`, `created_at` | Bonus Web Push subscription storage. |
+
 ## 1. How a Reconnecting Fan Gets Missed Balls (No Gaps, No Duplicates)
 
 Each ball gets a strictly increasing integer `seq` inside a Postgres transaction (`SELECT ... FOR UPDATE` on the match row, then `MAX(seq) + 1`). Even when the demo game finishes and loops to `game + 1`, `seq` never resets.

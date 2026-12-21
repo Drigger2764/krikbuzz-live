@@ -3,7 +3,9 @@
   top: 0;
   z-index: 40;
   height: var(--header-h);
-  background: var(--surface);
+  background: var(--header-bg);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
   border-bottom: 1px solid var(--hairline);
 }
 
@@ -27,41 +29,41 @@
   align-items: center;
   gap: 8px;
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 21px;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.025em;
   line-height: 1;
 }
 
 .brandMark {
-  width: 10px;
-  height: 18px;
-  background: var(--accent);
-  border-radius: 1px;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   position: relative;
   flex-shrink: 0;
 }
 
 .brandMark::after {
   content: '';
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 4px;
-  height: 18px;
-  background: var(--wicket);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 .brandSub {
   color: var(--ink-muted);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .right {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-shrink: 0;
 }
 
@@ -71,22 +73,25 @@
   justify-content: center;
   width: 32px;
   height: 32px;
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius-pill);
   border: 1px solid var(--hairline);
-  background: var(--bg);
+  background: var(--surface);
   color: var(--ink-secondary);
-  transition: border-color var(--dur-instant) var(--ease-sharp),
-              color var(--dur-instant) var(--ease-sharp),
-              transform var(--dur-instant) var(--ease-sharp);
+  transition: border-color var(--dur-instant) var(--ease-out),
+              color var(--dur-instant) var(--ease-out),
+              background-color var(--dur-instant) var(--ease-out),
+              transform var(--dur-instant) var(--ease-out);
 }
 
 .iconBtn:hover {
-  border-color: var(--ink-muted);
+  border-color: var(--hairline-strong);
+  background: var(--surface-2);
   color: var(--ink);
+  transform: scale(1.04);
 }
 
 .iconBtn:active {
-  transform: scale(0.94);
+  transform: scale(0.92);
 }
 
 .userChip {
@@ -94,23 +99,23 @@
   align-items: center;
   gap: 6px;
   height: 32px;
-  padding: 0 10px;
+  padding: 0 12px;
   border: 1px solid var(--hairline);
-  border-radius: var(--radius-xs);
-  background: var(--bg);
-  font-size: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  font-size: 12.5px;
   font-weight: 600;
 }
 
 .roleTag {
-  font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
-  padding: 1px 4px;
-  border-radius: 2px;
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
   background: var(--accent-soft);
   color: var(--accent);
-  border: 1px solid var(--accent-border);
 }
 
 @media (max-width: 520px) {
@@ -119,6 +124,6 @@
     display: none;
   }
   .brand {
-    font-size: 18px;
+    font-size: 16px;
   }
 }

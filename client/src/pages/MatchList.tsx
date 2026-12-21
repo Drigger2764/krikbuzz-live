@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { apiFetch } from '../api/client';
 import { getTeamAbbr } from '../api/scoring';
 import type { MatchSummary } from '../api/types';
-import { DURATION, EASE_OUT } from '../motion/tokens';
+import { DURATION, EASE_OUT, SPRING_APPLE } from '../motion/tokens';
 import { ChevronRightIcon, RefreshIcon, UsersIcon } from '../components/Icons';
 
 interface MatchListProps {
@@ -34,42 +34,53 @@ export function MatchList({ onSelectMatch }: MatchListProps) {
   }, [load]);
 
   return (
-    <main className="container" style={{ paddingTop: 20, paddingBottom: 40 }}>
-      <div
+    <main className="container" style={{ paddingTop: 32, paddingBottom: 56 }}>
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: DURATION.base, ease: EASE_OUT }}
         style={{
           display: 'flex',
-          alignItems: 'baseline',
+          alignItems: 'flex-end',
           justifyContent: 'space-between',
-          paddingBottom: 12,
-          borderBottom: '1px solid var(--hairline-strong)',
-          marginBottom: 16,
+          marginBottom: 24,
           flexWrap: 'wrap',
-          gap: 8,
+          gap: 12,
         }}
       >
         <div>
-          <div className="eyebrow">Match Centre · T20 Feed</div>
-          <h1 style={{ margin: '2px 0 0', fontFamily: 'var(--font-display)', fontSize: 34, fontWeight: 800, letterSpacing: '0.01em', lineHeight: 1 }}>
-            Fixtures &amp; Live Scores
+          <div className="eyebrow" style={{ marginBottom: 4 }}>Today&apos;s Slate</div>
+          <h1
+            style={{
+              margin: 0,
+              fontFamily: 'var(--font-display)',
+              fontSize: 'clamp(30px, 4.5vw, 44px)',
+              fontWeight: 700,
+              letterSpacing: '-0.035em',
+              lineHeight: 1.05,
+            }}
+          >
+            Matches
           </h1>
         </div>
         <button type="button" className="btn btn-sm" onClick={() => { setLoading(true); void load(); }}>
-          <RefreshIcon size={12} /> Refresh
+          <RefreshIcon size={13} /> Refresh
         </button>
-      </div>
+      </motion.div>
 
       {loading && matches.length === 0 ? (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           {[1, 2, 3].map((k) => (
-            <div key={k} className="skeleton" style={{ height: 96, borderRadius: 2 }} />
+            <div key={k} className="skeleton" style={{ height: 118, borderRadius: 20 }} />
           ))}
         </div>
       ) : error ? (
         <div
           role="alert"
+          className="card"
           style={{
-            padding: 20,
-            border: '1px solid var(--wicket-border)',
+            padding: 24,
+            borderColor: 'var(--wicket-border)',
             background: 'var(--wicket-soft)',
             display: 'flex',
             justifyContent: 'space-between',
@@ -77,124 +88,150 @@ export function MatchList({ onSelectMatch }: MatchListProps) {
             gap: 12,
           }}
         >
-          <span style={{ color: 'var(--wicket)', fontSize: 13 }}>{error}</span>
+          <span style={{ color: 'var(--wicket)', fontSize: 13.5, fontWeight: 500 }}>{error}</span>
           <button type="button" className="btn btn-sm" onClick={() => void load()}>
             Retry
           </button>
         </div>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', border: '1px solid var(--hairline)', background: 'var(--surface)' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           {matches.map((m, idx) => {
             const isLive = m.status === 'live';
-            const isDone = m.status === 'completed';
             return (
               <motion.button
                 key={m.id}
                 type="button"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: DURATION.fast, delay: idx * 0.04, ease: EASE_OUT }}
+                initial={{ opacity: 0, y: 14, scale: 0.99 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: DURATION.base, delay: idx * 0.055, ease: EASE_OUT }}
+                whileHover={{ y: -2, scale: 1.004 }}
+                whileTap={{ scale: 0.988 }}
                 onClick={() => onSelectMatch(m.id)}
+                className="card"
                 style={{
                   display: 'grid',
                   gridTemplateColumns: '1fr auto',
-                  gap: 16,
+                  gap: 20,
                   alignItems: 'center',
-                  padding: '16px 18px',
+                  padding: '22px 24px',
                   textAlign: 'left',
-                  borderBottom: idx < matches.length - 1 ? '1px solid var(--hairline)' : 'none',
-                  borderLeft: `3px solid ${isLive ? 'var(--accent)' : isDone ? 'var(--hairline-strong)' : 'transparent'}`,
-                  transition: 'background-color var(--dur-instant) var(--ease-sharp)',
+                  borderRadius: '20px',
+                  boxShadow: isLive ? 'var(--shadow-md)' : 'var(--shadow-sm)',
+                  borderColor: isLive ? 'var(--accent-border)' : 'var(--hairline)',
+                  transition: 'box-shadow 220ms var(--ease-out), border-color 220ms var(--ease-out)',
                 }}
-                whileHover={{ backgroundColor: 'var(--surface-2)' }}
-                whileTap={{ scale: 0.996 }}
               >
                 <div style={{ minWidth: 0 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6, flexWrap: 'wrap' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10, flexWrap: 'wrap' }}>
                     <span
-                      className="mono"
                       style={{
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: 6,
-                        fontSize: 10.5,
+                        padding: '3px 10px',
+                        borderRadius: '999px',
+                        fontSize: 11,
                         fontWeight: 600,
-                        letterSpacing: '0.08em',
+                        letterSpacing: '0.02em',
                         textTransform: 'uppercase',
+                        background: isLive ? 'var(--accent-soft)' : 'var(--surface-2)',
                         color: isLive ? 'var(--accent)' : 'var(--ink-muted)',
                       }}
                     >
                       {isLive && <span className="live-dot" />}
                       {m.status}
                     </span>
-                    <span className="mono" style={{ fontSize: 10.5, color: 'var(--ink-muted)' }}>
+                    <span style={{ fontSize: 12, color: 'var(--ink-muted)', fontWeight: 500 }}>
                       T20 · Game {m.current_game}
                     </span>
                     {isLive && (
-                      <span className="mono" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 10.5, color: 'var(--ink-muted)' }}>
-                        <UsersIcon size={11} /> {m.viewers}
+                      <span className="tabular" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12, color: 'var(--ink-muted)' }}>
+                        <UsersIcon size={12} /> {m.viewers} watching
                       </span>
                     )}
                   </div>
 
-                  <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-                    <div style={{ fontFamily: 'var(--font-display)', fontSize: 26, fontWeight: 700, lineHeight: 1.05 }}>
-                      <span>{getTeamAbbr(m.team_a)}</span>
-                      <span style={{ color: 'var(--ink-muted)', fontWeight: 500, margin: '0 8px', fontSize: 20 }}>v</span>
-                      <span>{getTeamAbbr(m.team_b)}</span>
-                      <span style={{ marginLeft: 10, fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 400, color: 'var(--ink-secondary)' }}>
-                        {m.team_a} vs {m.team_b}
-                      </span>
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'baseline',
+                      justifyContent: 'space-between',
+                      gap: 16,
+                      flexWrap: 'wrap',
+                    }}
+                  >
+                    <div
+                      style={{
+                        fontFamily: 'var(--font-display)',
+                        fontSize: 'clamp(22px, 3vw, 28px)',
+                        fontWeight: 700,
+                        letterSpacing: '-0.025em',
+                        lineHeight: 1.15,
+                      }}
+                    >
+                      <span>{m.team_a}</span>
+                      <span style={{ color: 'var(--ink-muted)', fontWeight: 400, margin: '0 8px', fontSize: '0.8em' }}>vs</span>
+                      <span>{m.team_b}</span>
                     </div>
                   </div>
 
-                  <div style={{ marginTop: 6, display: 'flex', alignItems: 'baseline', gap: 12, flexWrap: 'wrap' }}>
+                  <div style={{ marginTop: 10, display: 'flex', alignItems: 'baseline', gap: 12, flexWrap: 'wrap' }}>
                     {m.status !== 'upcoming' ? (
                       <>
-                        <span className="display-num" style={{ fontSize: 28, fontWeight: 800 }}>
+                        <span className="display-num" style={{ fontSize: 28, fontWeight: 800, color: 'var(--ink)' }}>
                           {getTeamAbbr(m.score.battingTeam)} {m.score.runs}/{m.score.wickets}
                         </span>
-                        <span className="mono" style={{ fontSize: 12, color: 'var(--ink-muted)' }}>
-                          ({m.score.overs} ov · RR {m.score.runRate.toFixed(2)})
+                        <span className="tabular" style={{ fontSize: 13, fontWeight: 500, color: 'var(--ink-muted)' }}>
+                          {m.score.overs} ov · RR {m.score.runRate.toFixed(2)}
                         </span>
-                        <span style={{ fontSize: 12.5, color: 'var(--ink-secondary)' }}>
+                        <span style={{ fontSize: 13, color: 'var(--ink-secondary)' }}>
                           {m.score.statusText}
                         </span>
                       </>
                     ) : (
-                      <span className="mono" style={{ fontSize: 12, color: 'var(--ink-muted)' }}>
+                      <span style={{ fontSize: 13, color: 'var(--ink-muted)' }}>
                         Scheduled · Toss pending
                       </span>
                     )}
                   </div>
                 </div>
 
-                <div style={{ color: 'var(--ink-muted)', display: 'flex', alignItems: 'center' }}>
-                  <ChevronRightIcon size={18} />
-                </div>
+                <motion.div
+                  style={{
+                    width: 34,
+                    height: 34,
+                    borderRadius: '50%',
+                    background: 'var(--surface-2)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: 'var(--ink-secondary)',
+                  }}
+                  transition={SPRING_APPLE}
+                >
+                  <ChevronRightIcon size={16} />
+                </motion.div>
               </motion.button>
             );
           })}
         </div>
       )}
 
-      {/* Quiet footer index */}
       <div
-        className="mono"
         style={{
-          marginTop: 24,
-          paddingTop: 12,
+          marginTop: 32,
+          paddingTop: 16,
           borderTop: '1px solid var(--hairline)',
           display: 'flex',
           justifyContent: 'space-between',
           flexWrap: 'wrap',
           gap: 8,
-          fontSize: 10.5,
+          fontSize: 12,
           color: 'var(--ink-muted)',
         }}
       >
-        <span>Single-origin live stream · WebSocket seq replay</span>
-        <span>All figures computed from database deliveries</span>
+        <span>Single-origin live WebSocket stream with sequence replay</span>
+        <span>Every stat computed directly from Postgres</span>
       </div>
     </main>
   );

@@ -123,13 +123,11 @@ export function ChatTab({
   return (
     <section
       aria-label="Live fan chat"
+      className="card"
       style={{
         position: 'relative',
         display: 'flex',
         flexDirection: 'column',
-        border: '1px solid var(--hairline)',
-        background: 'var(--surface)',
-        borderRadius: '2px',
         overflow: 'hidden',
         height: 490,
       }}
@@ -183,12 +181,12 @@ export function ChatTab({
                 style={{
                   alignSelf: isMine ? 'flex-end' : 'flex-start',
                   maxWidth: '82%',
-                  padding: '8px 11px',
+                  padding: '9px 13px',
                   border: `1px solid ${
                     isBlocked ? 'var(--wicket-border)' : isMine ? 'var(--accent-border)' : 'var(--hairline)'
                   }`,
-                  background: isBlocked ? 'var(--wicket-soft)' : isMine ? 'var(--accent-soft)' : 'var(--bg)',
-                  borderRadius: '2px',
+                  background: isBlocked ? 'var(--wicket-soft)' : isMine ? 'var(--accent-soft)' : 'var(--surface-2)',
+                  borderRadius: '14px',
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, marginBottom: 2 }}>

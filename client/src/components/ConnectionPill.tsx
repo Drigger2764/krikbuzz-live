@@ -14,7 +14,7 @@ export function ConnectionPill({ state, recoveringCount }: ConnectionPillProps) 
     state === 'live' ? 'Live' : state === 'reconnecting' ? 'Reconnecting' : 'Offline';
 
   return (
-    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
       <span
         role="status"
         aria-live="polite"
@@ -22,21 +22,18 @@ export function ConnectionPill({ state, recoveringCount }: ConnectionPillProps) 
           display: 'inline-flex',
           alignItems: 'center',
           gap: 6,
-          height: 22,
-          padding: '0 8px',
-          borderRadius: '2px',
-          border: `1px solid ${state === 'live' ? 'var(--accent-border)' : state === 'reconnecting' ? 'var(--six)' : 'var(--wicket-border)'}`,
+          height: 24,
+          padding: '0 10px',
+          borderRadius: '999px',
           background:
             state === 'live'
               ? 'var(--accent-soft)'
               : state === 'reconnecting'
                 ? 'var(--six-soft)'
                 : 'var(--wicket-soft)',
-          fontFamily: 'var(--font-mono)',
-          fontSize: 10.5,
-          fontWeight: 500,
-          letterSpacing: '0.06em',
-          textTransform: 'uppercase',
+          fontSize: 11,
+          fontWeight: 600,
+          letterSpacing: '0.01em',
           color,
         }}
       >
@@ -55,13 +52,13 @@ export function ConnectionPill({ state, recoveringCount }: ConnectionPillProps) 
       <AnimatePresence>
         {recoveringCount > 0 && (
           <motion.span
-            initial={{ opacity: 0, x: -6 }}
-            animate={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, x: -6, scale: 0.96 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: -6 }}
             transition={{ duration: DURATION.fast, ease: EASE_OUT }}
-            className="mono"
             style={{
-              fontSize: 10.5,
+              fontSize: 11.5,
+              fontWeight: 500,
               color: 'var(--six)',
               whiteSpace: 'nowrap',
             }}

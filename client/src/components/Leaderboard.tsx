@@ -31,10 +31,8 @@ export function Leaderboard({ entries, deltas, myUserId }: LeaderboardProps) {
   return (
     <section
       aria-label="Prediction leaderboard"
+      className="card"
       style={{
-        border: '1px solid var(--hairline)',
-        background: 'var(--surface)',
-        borderRadius: '2px',
         overflow: 'hidden',
       }}
     >

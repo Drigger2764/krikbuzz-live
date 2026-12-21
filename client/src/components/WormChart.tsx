@@ -92,12 +92,10 @@ export default function WormChart({ balls, teamA, teamB }: WormChartProps) {
 
   return (
     <figure
+      className="card"
       style={{
         margin: 0,
-        border: '1px solid var(--hairline)',
-        background: 'var(--surface)',
-        borderRadius: '2px',
-        padding: '12px 14px',
+        padding: '16px 18px',
       }}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8, flexWrap: 'wrap', gap: 8 }}>

@@ -1,25 +1,31 @@
 import { useEffect, useState } from 'react';
 
 /**
- * Shared motion tokens for Krikbuzz Live.
- * Four durations (120 / 200 / 320 / 600ms), two easings, one crisp spring.
- * All animations strictly stick to transform and opacity.
+ * Shared motion tokens tuned for fluid, Apple-like responsiveness.
+ * Transform and opacity only for steady 60fps.
  */
 export const DURATION = {
-  instant: 0.12,
-  fast: 0.2,
-  base: 0.32,
+  instant: 0.14,
+  fast: 0.22,
+  base: 0.34,
   slow: 0.6,
 } as const;
 
-export const EASE_OUT = [0.16, 1, 0.3, 1] as const;
+export const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 export const EASE_SHARP = [0.4, 0, 0.2, 1] as const;
 
 export const SPRING_CRISP = {
   type: 'spring' as const,
-  stiffness: 460,
+  stiffness: 420,
   damping: 32,
-  mass: 0.7,
+  mass: 0.72,
+};
+
+export const SPRING_APPLE = {
+  type: 'spring' as const,
+  stiffness: 320,
+  damping: 28,
+  mass: 0.85,
 };
 
 export function useReducedMotionPref(): boolean {

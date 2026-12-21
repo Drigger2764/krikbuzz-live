@@ -12,16 +12,16 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 14px;
-  line-height: 1.45;
+  line-height: 1.48;
+  letter-spacing: -0.008em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
 }
 
-/* Subtle paper grain texture on light mode / matte control-room feel on dark */
 body {
   min-height: 100dvh;
-  transition: background-color var(--dur-fast) var(--ease-sharp), color var(--dur-fast) var(--ease-sharp);
+  transition: background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
 }
 
 button,
@@ -42,7 +42,7 @@ button {
 
 button:disabled {
   cursor: not-allowed;
-  opacity: 0.48;
+  opacity: 0.45;
 }
 
 a {
@@ -62,7 +62,7 @@ a {
 .display-num {
   font-family: var(--font-display);
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.03em;
 }
 
 .mono {
@@ -86,64 +86,75 @@ a {
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 var(--space-4);
+  padding: 0 var(--space-5);
 }
 
 @media (max-width: 600px) {
   .container {
-    padding: 0 var(--space-3);
+    padding: 0 var(--space-4);
   }
 }
 
-/* Hairline section labels */
+/* Clean section labels — restrained, never shouty */
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.09em;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ink-muted);
 }
 
-/* Shared editorial button primitives */
+/* Elevated Apple card utility */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Tactile Apple pill buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  height: 34px;
-  padding: 0 12px;
-  font-size: 12.5px;
+  height: 36px;
+  padding: 0 16px;
+  font-size: 13px;
   font-weight: 600;
-  border-radius: var(--radius-xs);
+  letter-spacing: -0.01em;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--hairline-strong);
   background: var(--surface);
   color: var(--ink);
-  transition: transform var(--dur-instant) var(--ease-sharp),
-              background-color var(--dur-instant) var(--ease-sharp),
-              border-color var(--dur-instant) var(--ease-sharp);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: transform var(--dur-instant) var(--ease-out),
+              background-color var(--dur-instant) var(--ease-out),
+              border-color var(--dur-instant) var(--ease-out),
+              box-shadow var(--dur-instant) var(--ease-out);
   white-space: nowrap;
 }
 
 .btn:hover:not(:disabled) {
   background: var(--surface-2);
-  border-color: var(--ink-muted);
+  transform: translateY(-1px);
 }
 
 .btn:active:not(:disabled) {
-  transform: scale(0.97);
+  transform: scale(0.96);
 }
 
 .btn-primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
 }
 
 .btn-primary:hover:not(:disabled) {
-  filter: brightness(1.06);
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--ink);
+  border-color: var(--ink);
+  opacity: 0.9;
 }
 
 .btn-danger {
@@ -155,42 +166,47 @@ a {
 .btn-ghost {
   border-color: transparent;
   background: transparent;
+  box-shadow: none;
 }
 
 .btn-ghost:hover:not(:disabled) {
   background: var(--surface-2);
-  border-color: var(--hairline);
+  border-color: transparent;
 }
 
 .btn-sm {
-  height: 28px;
-  padding: 0 10px;
-  font-size: 11.5px;
+  height: 30px;
+  padding: 0 12px;
+  font-size: 12px;
 }
 
 .input {
   width: 100%;
-  height: 38px;
-  padding: 0 12px;
-  border-radius: var(--radius-xs);
+  height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--hairline-strong);
-  background: var(--bg);
+  background: var(--surface-2);
   color: var(--ink);
-  font-size: 13.5px;
-  transition: border-color var(--dur-instant) var(--ease-sharp);
+  font-size: 14px;
+  transition: border-color var(--dur-instant) var(--ease-out),
+              background-color var(--dur-instant) var(--ease-out),
+              box-shadow var(--dur-instant) var(--ease-out);
 }
 
 .input:focus {
   outline: none;
+  background: var(--surface);
   border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
-/* Shimmer loader (transform-only GPU animation) */
+/* Shimmer loader */
 .skeleton {
   position: relative;
   overflow: hidden;
   background: var(--surface-2);
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius-md);
 }
 
 .skeleton::after {
@@ -198,12 +214,12 @@ a {
   position: absolute;
   inset: 0;
   transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
-  animation: shimmer 1.2s ease-in-out infinite;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: shimmer 1.3s ease-in-out infinite;
 }
 
-[data-theme='light'] .skeleton::after {
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+[data-theme='dark'] .skeleton::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
 }
 
 @keyframes shimmer {
@@ -218,8 +234,8 @@ a {
     transform: scale(1);
   }
   50% {
-    opacity: 0.4;
-    transform: scale(0.86);
+    opacity: 0.45;
+    transform: scale(0.84);
   }
 }
 
@@ -229,7 +245,7 @@ a {
   height: 7px;
   border-radius: 50%;
   background: var(--accent);
-  animation: livePulse 1.6s ease-in-out infinite;
+  animation: livePulse 1.8s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

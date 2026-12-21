@@ -109,11 +109,9 @@ export function AskTab({ matchId }: { matchId: string }) {
       }}
     >
       <div
+        className="card"
         style={{
-          border: '1px solid var(--hairline)',
-          background: 'var(--surface)',
-          borderRadius: '2px',
-          padding: 14,
+          padding: 18,
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 10 }}>
@@ -194,11 +192,9 @@ export function AskTab({ matchId }: { matchId: string }) {
                   initial={{ opacity: 0, y: -8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: DURATION.base, ease: EASE_OUT }}
+                  className="card"
                   style={{
-                    border: '1px solid var(--hairline)',
-                    background: 'var(--surface)',
-                    borderRadius: '2px',
-                    padding: 14,
+                    padding: 18,
                   }}
                 >
                   <div className="eyebrow" style={{ marginBottom: 4 }}>{item.question}</div>
