@@ -1,0 +1,124 @@
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--header-h);
+  background: var(--surface);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  height: 100%;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 21px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.brandMark {
+  width: 10px;
+  height: 18px;
+  background: var(--accent);
+  border-radius: 1px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.brandMark::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 4px;
+  height: 18px;
+  background: var(--wicket);
+}
+
+.brandSub {
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.iconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--hairline);
+  background: var(--bg);
+  color: var(--ink-secondary);
+  transition: border-color var(--dur-instant) var(--ease-sharp),
+              color var(--dur-instant) var(--ease-sharp),
+              transform var(--dur-instant) var(--ease-sharp);
+}
+
+.iconBtn:hover {
+  border-color: var(--ink-muted);
+  color: var(--ink);
+}
+
+.iconBtn:active {
+  transform: scale(0.94);
+}
+
+.userChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xs);
+  background: var(--bg);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.roleTag {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  text-transform: uppercase;
+  padding: 1px 4px;
+  border-radius: 2px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+
+@media (max-width: 520px) {
+  .brandSub,
+  .userName {
+    display: none;
+  }
+  .brand {
+    font-size: 18px;
+  }
+}

@@ -1,0 +1,308 @@
+.bug {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+}
+
+.bugWicketEdge {
+  border-color: var(--wicket);
+}
+
+.bugFourEdge {
+  border-color: var(--accent);
+}
+
+.bugSixEdge {
+  border-color: var(--six);
+}
+
+/* Top broadcast strip */
+.topStrip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 7px var(--space-4);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--hairline);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.topLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.phaseBadge {
+  padding: 2px 6px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--ink-secondary);
+}
+
+.phasePowerplay {
+  border-color: var(--accent-border);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.phaseDeath {
+  border-color: var(--wicket-border);
+  color: var(--wicket);
+  background: var(--wicket-soft);
+}
+
+.mainRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  align-items: center;
+}
+
+@media (max-width: 720px) {
+  .mainRow {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+    padding: var(--space-3);
+  }
+}
+
+.teamBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.teamLine {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.teamAbbr {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+.scoreBig {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: baseline;
+}
+
+@media (max-width: 520px) {
+  .scoreBig {
+    font-size: 46px;
+  }
+}
+
+.oversBig {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.statusText {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.metricsStrip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--hairline);
+  background: var(--bg);
+}
+
+@media (max-width: 480px) {
+  .metricsStrip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.metricCell {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px;
+  border-right: 1px solid var(--hairline);
+}
+
+.metricCell:last-child {
+  border-right: none;
+}
+
+@media (max-width: 480px) {
+  .metricCell:nth-child(2) {
+    border-right: none;
+  }
+  .metricCell:nth-child(1),
+  .metricCell:nth-child(2) {
+    border-bottom: 1px solid var(--hairline);
+  }
+}
+
+.metricLabel {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.metricVal {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-top: 2px;
+}
+
+/* Crease strip: two batters + current bowler */
+.creaseRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  border-top: 1px solid var(--hairline);
+  background: var(--surface);
+}
+
+@media (max-width: 720px) {
+  .creaseRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+.creaseCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px var(--space-4);
+  border-right: 1px solid var(--hairline);
+  text-align: left;
+  transition: background-color var(--dur-instant) var(--ease-sharp);
+  position: relative;
+}
+
+.creaseCard:last-child {
+  border-right: none;
+}
+
+@media (max-width: 720px) {
+  .creaseCard {
+    border-right: none;
+    border-bottom: 1px solid var(--hairline);
+    padding: 9px var(--space-3);
+  }
+  .creaseCard:last-child {
+    border-bottom: none;
+  }
+}
+
+.creaseCard:hover {
+  background: var(--surface-2);
+}
+
+.playerName {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.strikeDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.playerMeta {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  margin-top: 1px;
+}
+
+.playerFig {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: right;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.playerSub {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+/* Moment sweep & banner */
+.sweep {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  background: linear-gradient(90deg, transparent, var(--accent-soft), transparent);
+}
+
+.eventStamp {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  z-index: 10;
+  padding: 4px 10px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.stampFour {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.stampSix {
+  background: var(--six);
+  color: var(--six-ink);
+}
+
+.stampWicket {
+  background: var(--wicket);
+  color: var(--wicket-ink);
+}

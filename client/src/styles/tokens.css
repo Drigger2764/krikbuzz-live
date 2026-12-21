@@ -1,0 +1,116 @@
+/* Krikbuzz Live — Editorial Broadcast Scorebug + Printed Scorecard Tokens */
+
+:root {
+  /* Typography */
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing scale (strict 4px rhythm) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Radii — editorial, sharp */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --max-width: 1180px;
+  --header-h: 52px;
+
+  /* Motion durations */
+  --dur-instant: 120ms;
+  --dur-fast: 200ms;
+  --dur-base: 320ms;
+  --dur-slow: 600ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-sharp: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark theme — Night Test Broadcast Control Room */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0F1110;
+  --surface: #151917;
+  --surface-2: #1C211E;
+  --surface-3: #242A27;
+  --ink: #F2EFE9;
+  --ink-secondary: #C5C0B6;
+  --ink-muted: #8E8A82;
+  --hairline: #292F2C;
+  --hairline-strong: #3B433F;
+
+  /* ONE accent for live/boundaries */
+  --accent: #19B37D;
+  --accent-ink: #071A13;
+  --accent-soft: rgba(25, 179, 125, 0.14);
+  --accent-border: rgba(25, 179, 125, 0.42);
+
+  /* ONE semantic colour for wickets */
+  --wicket: #E5483D;
+  --wicket-ink: #FFF5F4;
+  --wicket-soft: rgba(229, 72, 61, 0.16);
+  --wicket-border: rgba(229, 72, 61, 0.48);
+
+  /* Restrained ball outcome accents (within print/broadcast register) */
+  --six: #E5A024;
+  --six-ink: #1C1302;
+  --six-soft: rgba(229, 160, 36, 0.16);
+  --extra: #8D9AA6;
+  --extra-soft: rgba(141, 154, 166, 0.16);
+  --dot: #383F3C;
+  --dot-ink: #B4B0A8;
+  --run-chip-bg: #2A312D;
+  --run-chip-ink: #F2EFE9;
+
+  --focus-ring: #19B37D;
+  --scrim: rgba(6, 8, 7, 0.72);
+}
+
+/* Light theme — Printed Wisden Scorecard / Newsprint */
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #F4F1EA;
+  --surface: #FAF8F3;
+  --surface-2: #ECE7DC;
+  --surface-3: #E2DCD0;
+  --ink: #141413;
+  --ink-secondary: #3C3935;
+  --ink-muted: #666159;
+  --hairline: #D4CEC1;
+  --hairline-strong: #B8B0A0;
+
+  /* ONE accent for live/boundaries */
+  --accent: #0B7A57;
+  --accent-ink: #FAF8F3;
+  --accent-soft: rgba(11, 122, 87, 0.10);
+  --accent-border: rgba(11, 122, 87, 0.40);
+
+  /* ONE semantic colour for wickets */
+  --wicket: #C4251B;
+  --wicket-ink: #FAF8F3;
+  --wicket-soft: rgba(196, 37, 27, 0.10);
+  --wicket-border: rgba(196, 37, 27, 0.40);
+
+  /* Restrained ball outcome accents */
+  --six: #A85B06;
+  --six-ink: #FAF8F3;
+  --six-soft: rgba(168, 91, 6, 0.12);
+  --extra: #4C5866;
+  --extra-soft: rgba(76, 88, 102, 0.12);
+  --dot: #DDD7CA;
+  --dot-ink: #4A463F;
+  --run-chip-bg: #232220;
+  --run-chip-ink: #FAF8F3;
+
+  --focus-ring: #0B7A57;
+  --scrim: rgba(20, 20, 19, 0.55);
+}
