@@ -47,6 +47,19 @@ export function createAuthRouter(db: Db, jwtSecret: string, rateLimitMax = 30): 
       );
       const user = result.rows[0];
       const token = signToken(user, jwtSecret);
+
+      // Write audit log and signup event
+      await db.query(
+        `INSERT INTO audit_log (actor, action, meta, created_at)
+         VALUES ($1, $2, $3, now())`,
+        [user.id, 'signup', JSON.stringify({ email })]
+      );
+      await db.query(
+        `INSERT INTO signup_events (user_id, created_at, ip_hash, user_agent)
+         VALUES ($1, now(), $2, $3)`,
+        [user.id, req.ip || 'unknown', req.get('User-Agent') || 'unknown']
+      );
+
       res.status(201).json({ token, user });
     } catch (err) {
       if (isUniqueViolation(err)) {

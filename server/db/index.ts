@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
+import { env } from '../env.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -23,58 +24,20 @@ export interface Db {
   kind: 'pg' | 'pglite';
 }
 
-function wrapPool(pool: pg.Pool): Db {
-  const db: Db = {
-    kind: 'pg',
-    async query<T = Record<string, unknown>>(text: string, params?: unknown[]) {
-      const res = await pool.query(text, params);
-      return { rows: res.rows as T[], rowCount: res.rowCount };
-    },
-    async connect(): Promise<DbClient> {
-      const client = await pool.connect();
-      return {
-        async query<T = Record<string, unknown>>(text: string, params?: unknown[]) {
-          const res = await client.query(text, params);
-          return { rows: res.rows as T[], rowCount: res.rowCount };
-        },
-        release() {
-          client.release();
-        },
-      };
-    },
-    async transaction<T>(fn: (client: DbClient) => Promise<T>): Promise<T> {
-      const client = await db.connect();
-      try {
-        await client.query('BEGIN');
-        const result = await fn(client);
-        await client.query('COMMIT');
-        return result;
-      } catch (err) {
-        await client.query('ROLLBACK');
-        throw err;
-      } finally {
-        client.release();
-      }
-    },
-    async close() {
-      await pool.end();
-    },
-  };
-  return db;
-}
-
 /**
- * Production always connects to Postgres via DATABASE_URL (e.g. Neon).
+ * Production always connects to Postgres via DATABASE_URL (e.g. Supabase session pooler).
  * When DATABASE_URL is empty (tests / zero-config local dev), we dynamically
  * load PGlite (real Postgres compiled to WASM) so the exact same SQL schema,
  * transactions, and UNIQUE constraints execute identically.
  */
-export async function createDb(databaseUrl?: string, pgliteDataDir?: string): Promise<Db> {
+export async function createDb(customDatabaseUrl?: string): Promise<Db> {
+  const databaseUrl = customDatabaseUrl || env.DATABASE_URL;
+
   if (databaseUrl && databaseUrl.trim().length > 0) {
     const needsSsl =
       databaseUrl.includes('neon.tech') ||
       databaseUrl.includes('sslmode=require') ||
-      databaseUrl.includes('render.com');
+      databaseUrl.includes('supabase.com');
     const pool = new pg.Pool({
       connectionString: databaseUrl,
       max: 15,
@@ -86,7 +49,8 @@ export async function createDb(databaseUrl?: string, pgliteDataDir?: string): Pr
 
   // Dynamic import keeps PGlite out of production runtime requirements when DATABASE_URL is set.
   const { PGlite } = await import('@electric-sql/pglite');
-  const pgLite = pgliteDataDir ? new PGlite(pgliteDataDir) : new PGlite();
+  const pgLite = new PGlite();
+
   await pgLite.waitReady;
 
   // PGlite runs on one connection, so serialize transactions with a promise mutex
@@ -143,30 +107,44 @@ export async function createDb(databaseUrl?: string, pgliteDataDir?: string): Pr
   };
 }
 
-export async function runMigrations(db: Db): Promise<void> {
-  const candidateLocal = path.join(__dirname, 'migrations');
-  const candidateSrc = path.resolve(process.cwd(), 'server', 'db', 'migrations');
-  const migrationsDir = fs.existsSync(candidateLocal) ? candidateLocal : candidateSrc;
-  const files = fs
-    .readdirSync(migrationsDir)
-    .filter((f) => f.endsWith('.sql'))
-    .sort();
-
-  for (const file of files) {
-    const sql = fs.readFileSync(path.join(migrationsDir, file), 'utf8');
-    // Split on semicolons carefully so both pg and pglite handle multi-statement scripts reliably.
-    const statements = sql
-      .split(';')
-      .map((s) => s.trim())
-      .filter((s) => s.length > 0);
-    for (const stmt of statements) {
-      await db.query(stmt);
-    }
-  }
+function wrapPool(pool: pg.Pool): Db {
+  const db: Db = {
+    kind: 'pg',
+    async query<T = Record<string, unknown>>(text: string, params?: unknown[]) {
+      const res = await pool.query(text, params);
+      return { rows: res.rows as T[], rowCount: res.rowCount };
+    },
+    async connect(): Promise<DbClient> {
+      const client = await pool.connect();
+      return {
+        async query<T = Record<string, unknown>>(text: string, params?: unknown[]) {
+          const res = await client.query(text, params);
+          return { rows: res.rows as T[], rowCount: res.rowCount };
+        },
+        release() {
+          client.release();
+        },
+      };
+    },
+    async transaction<T>(fn: (client: DbClient) => Promise<T>): Promise<T> {
+      const client = await db.connect();
+      try {
+        await client.query('BEGIN');
+        const result = await fn(client);
+        await client.query('COMMIT');
+        return result;
+      } catch (err) {
+        await client.query('ROLLBACK');
+        throw err;
+      } finally {
+        client.release();
+      }
+    },
+    async close() {
+      await pool.end();
+    },
+  };
+  return db;
 }
 
-export function isUniqueViolation(err: unknown): boolean {
-  if (!err || typeof err !== 'object') return false;
-  const code = (err as { code?: string }).code;
-  return code === '23505';
-}
+export { runMigrations };
